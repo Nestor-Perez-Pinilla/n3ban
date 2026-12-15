@@ -19,7 +19,7 @@ const DATOS = {
      fa-youtube, fa-instagram, fa-discord, fa-x-twitter...)
      Para añadir una red: copia una línea, pégala debajo y cambia los datos. */
   redes: [
-    { nombre: "TikTok", usuario: "@n3ban_", enlace: "https://www.tiktok.com/@n3ban_",   icono: "fa-brands fa-tiktok" },
+    { nombre: "TikTok", usuario: "@n3banvl", enlace: "https://www.tiktok.com/@n3banvl",   icono: "fa-brands fa-tiktok" },
     { nombre: "Twitch", usuario: "n3ban_",  enlace: "https://www.twitch.tv/n3ban_",     icono: "fa-brands fa-twitch" },
   ],
 
