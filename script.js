@@ -3,6 +3,7 @@
    -----------------------------------------------------
    TODO LO QUE SE CAMBIA ESTÁ AQUÍ ARRIBA, EN "DATOS".
    El resto del archivo no hace falta tocarlo.
+   Los textos que pongas aquí (descuentos, categorías...) escríbelos en inglés.
    ===================================================== */
 
 const DATOS = {
@@ -25,7 +26,7 @@ const DATOS = {
   /* ---------- CÓDIGOS DE DESCUENTO ----------
      Mientras esté vacío, la sección no aparece.
      Ejemplo para copiar dentro de los corchetes:
-     { marca: "Epomaker", descuento: "10% en teclados", codigo: "N3BAN10", enlace: "https://..." },
+     { marca: "Epomaker", descuento: "10% off keyboards", codigo: "N3BAN10", enlace: "https://..." },
   */
   codigos: [
   ],
@@ -34,7 +35,7 @@ const DATOS = {
      Mientras esté vacío, la sección no aparece.
      "imagen" es opcional (guárdala en la carpeta fotos).
      Ejemplo para copiar dentro de los corchetes:
-     { nombre: "Epomaker HE80", categoria: "Teclados", enlace: "https://...", imagen: "fotos/he80.jpg" },
+     { nombre: "Epomaker HE80", categoria: "Keyboards", enlace: "https://...", imagen: "fotos/he80.jpg" },
   */
   productos: [
   ],
@@ -55,13 +56,13 @@ const mailto = `mailto:${DATOS.correo}`;
 
 // ---------- Cabecera ----------
 $("foto").src = DATOS.foto;
-$("foto").alt = `Foto de perfil de ${DATOS.nombre}`;
+$("foto").alt = `${DATOS.nombre} profile picture`;
 $("nombre").innerHTML =
   `${limpiar(DATOS.nombre)}<span class="separador">|</span><span class="tech">${limpiar(DATOS.apellido)}</span>`;
 $("frase").textContent = DATOS.frase;
 
 // ---------- Iconos redondos (redes + correo) ----------
-const iconos = [...DATOS.redes, { nombre: "Correo", enlace: mailto, icono: "fa-solid fa-envelope" }];
+const iconos = [...DATOS.redes, { nombre: "Email", enlace: mailto, icono: "fa-solid fa-envelope" }];
 $("iconos").innerHTML = iconos.map((r) => `
   <a href="${limpiar(r.enlace)}" ${r.enlace.startsWith("mailto:") ? "" : 'target="_blank" rel="noopener"'} aria-label="${limpiar(r.nombre)}" title="${limpiar(r.nombre)}">
     <i class="${limpiar(r.icono)}"></i>
@@ -70,7 +71,7 @@ $("iconos").innerHTML = iconos.map((r) => `
 // ---------- Botones grandes ----------
 const botones = [
   ...DATOS.redes.map((r) => ({ titulo: r.nombre, sub: r.usuario, enlace: r.enlace, icono: r.icono })),
-  { titulo: "Correo", sub: DATOS.correo, enlace: mailto, icono: "fa-solid fa-envelope" },
+  { titulo: "Email", sub: DATOS.correo, enlace: mailto, icono: "fa-solid fa-envelope" },
 ];
 $("enlaces").innerHTML = botones.map((b, i) => `
   <a class="enlace" href="${limpiar(b.enlace)}" ${b.enlace.startsWith("mailto:") ? "" : 'target="_blank" rel="noopener"'} style="animation-delay:${0.15 + i * 0.08}s">
@@ -91,7 +92,7 @@ if (DATOS.codigos.length) {
         <strong>${limpiar(c.marca)}</strong>
         <span>${limpiar(c.descuento)}</span>
       </a>
-      <button type="button" data-codigo="${limpiar(c.codigo)}" title="Copiar código">${limpiar(c.codigo)}</button>
+      <button type="button" data-codigo="${limpiar(c.codigo)}" title="Copy code">${limpiar(c.codigo)}</button>
     </div>`).join("");
 
   $("codigos").addEventListener("click", (e) => {
@@ -99,8 +100,8 @@ if (DATOS.codigos.length) {
     if (!boton) return;
     const codigo = boton.dataset.codigo;
     navigator.clipboard?.writeText(codigo)
-      .then(() => avisar(`Código ${codigo} copiado`))
-      .catch(() => avisar(`Código: ${codigo}`));
+      .then(() => avisar(`Code ${codigo} copied`))
+      .catch(() => avisar(`Code: ${codigo}`));
   });
 }
 
@@ -109,7 +110,7 @@ if (DATOS.productos.length) {
   $("seccion-productos").classList.remove("oculto");
   const porCategoria = {};
   DATOS.productos.forEach((p) => {
-    const cat = p.categoria || "Otros";
+    const cat = p.categoria || "Other";
     (porCategoria[cat] ||= []).push(p);
   });
   $("productos").innerHTML = Object.entries(porCategoria).map(([cat, lista]) => `
@@ -129,7 +130,7 @@ if (DATOS.productos.length) {
 
 // ---------- Botón de marcas y pie ----------
 $("boton-marcas").href =
-  `${mailto}?subject=${encodeURIComponent("Colaboración con " + DATOS.nombre)}`;
+  `${mailto}?subject=${encodeURIComponent("Collaboration with " + DATOS.nombre)}`;
 $("pie-texto").textContent = `© ${new Date().getFullYear()} ${DATOS.nombre} | ${DATOS.apellido}`;
 
 // ---------- Aviso flotante ----------
