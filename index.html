@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>n3ban | Tech</title>
+  <meta name="description" content="n3ban | Tech — Setup & Peripherals">
+  <link rel="icon" href="fotos/perfil.jpg">
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Iconos (TikTok, Twitch, correo...) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="fondo" aria-hidden="true"></div>
+
+  <main class="contenedor">
+
+    <!-- CABECERA -->
+    <header class="perfil">
+      <div class="avatar">
+        <img id="foto" src="" alt="Foto de perfil">
+      </div>
+      <h1 id="nombre"></h1>
+      <p id="frase" class="frase"></p>
+      <nav id="iconos" class="iconos" aria-label="Redes sociales"></nav>
+    </header>
+
+    <!-- ENLACES PRINCIPALES -->
+    <section id="enlaces" class="enlaces"></section>
+
+    <!-- CÓDIGOS DE DESCUENTO (solo aparece si hay alguno) -->
+    <section id="seccion-codigos" class="seccion oculto">
+      <h2 class="titulo-seccion">Códigos de descuento</h2>
+      <div id="codigos" class="codigos"></div>
+    </section>
+
+    <!-- PRODUCTOS (solo aparece si hay alguno) -->
+    <section id="seccion-productos" class="seccion oculto">
+      <h2 class="titulo-seccion">Mi setup</h2>
+      <div id="productos"></div>
+    </section>
+
+    <!-- COLABORACIONES -->
+    <section class="marcas">
+      <p class="marcas-etiqueta">Colaboraciones</p>
+      <h2>¿Eres una marca?</h2>
+      <p class="marcas-texto">Hablemos de setups, periféricos y tecnología.</p>
+      <a id="boton-marcas" class="boton-blanco" href="#">
+        <i class="fa-regular fa-envelope"></i> Trabajemos juntos
+      </a>
+    </section>
+
+    <footer class="pie">
+      <p id="pie-texto"></p>
+    </footer>
+  </main>
+
+  <div id="aviso" class="aviso" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
